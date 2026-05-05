@@ -1,0 +1,12 @@
+services:
+    regle-config-app:
+        container_name: regle-config-app
+        restart: unless-stopped
+        build:
+            context: ./
+            dockerfile: ./docker/Dockerfile
+        stdin_open: true
+        ports:
+            - 41920:3000
+        volumes:
+            - ./regle-config:/app
